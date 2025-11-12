@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      :root{
+        --bg: #0b0b0b;
+        --panel: #0f1720;
+        --text: #e6f7ff;
+        --muted: #9fbfcf;
+        --accent: #00e5ff; /* cyan */
+        --danger: #ff6b6b;
+      }
+
+      html,body{
+        margin:0;
+        padding:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family: Inter, Roboto, Arial, sans-serif;
+      }
+
+      body {
+        width: 320px;
+        padding: 12px;
+        border: 2px solid #02ad80;
+        border-radius: 10px;
+      }
+
+      h3{
+        margin:0 0 10px 0;
+        color:var(--accent);
+        font-size:16px;
+      }
+
+      label{
+        display:block;
+        margin:8px 0 6px;
+        color:var(--muted);
+        font-size:12px;
+      }
+
+      input[type="text"], input[type="range"]{
+        width:100%;
+        background:transparent;
+        color:var(--text);
+        border-radius:6px;
+        border:1px solid rgba(255,255,255,0.06);
+        padding:6px 8px;
+        box-sizing:border-box;
+      }
+
+      hr{ border:0; height:1px; background:rgba(255,255,255,0.04); margin:10px 0; }
+
+      button{
+        background:transparent;
+        color:var(--accent);
+        border:1px solid rgba(0,229,255,0.12);
+        padding:6px 8px;
+        border-radius:6px;
+        cursor:pointer;
+      }
+
+      /* site list */
+      #siteList{ list-style:none; padding:0; margin:8px 0 0 0; }
+      .site-item{ background:var(--panel); border:1px solid rgba(255,255,255,0.03); margin-bottom:8px; border-radius:8px; overflow:hidden; }
+      .site-header{ display:flex; align-items:center; justify-content:space-between; padding:8px 10px; cursor:pointer; }
+      .site-title{ color:var(--text); font-weight:600; font-size:13px; }
+      .site-summary{ color:var(--muted); font-size:12px; margin-left:8px; flex:1; text-align:right; }
+
+      .site-panel{ padding:8px 10px; border-top:1px solid rgba(255,255,255,0.03); display:none; }
+      .site-panel.active{ display:block; }
+
+      .row{ display:flex; gap:8px; align-items:center; }
+      .row .col{ flex:1; }
+
+      .value{ color:var(--accent); font-weight:600; margin-left:6px; }
+
+      .actions{ display:flex; gap:6px; margin-top:8px; }
+      .btn-danger{ color:var(--danger); border-color:rgba(255,107,107,0.12); }
+
+      /* thumb color for webkit */
+      input[type=range]::-webkit-slider-thumb{ background:var(--accent); border:0; height:14px; width:14px; border-radius:50%; }
+      input[type=range]::-webkit-slider-runnable-track{ height:6px; background:linear-gradient(90deg, rgba(0,229,255,0.14), rgba(0,229,255,0.06)); border-radius:6px; }
+    </style>
+  </head>
+  <body>
+    <h3>Page Effects</h3>
+
+    <hr>
+    <label for="siteInput">Sites to blur</label>
+    <div style="display:flex; gap:6px; margin-bottom:6px;">
+      <input id="siteInput" type="text" placeholder="e.g. youtube.com" style="flex:1;" />
+      <button id="addSiteBtn">Add</button>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+      <div style="flex:1">
+        <label for="siteOpacitySlider">Site opacity</label>
+        <input type="range" id="siteOpacitySlider" min="0.1" max="1" step="0.1">
+        <span id="siteOpacityValue"></span>
+      </div>
+      <div style="width:110px">
+        <label for="siteBlurSlider">Site blur</label>
+        <input type="range" id="siteBlurSlider" min="0" max="20" step="1">
+        <span id="siteBlurValue"></span>
+      </div>
+    </div>
+
+    <ul id="siteList" style="padding-left:16px; margin-top:0;"></ul>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
